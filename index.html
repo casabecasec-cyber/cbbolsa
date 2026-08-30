@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curso de Bolsa de Valores de EE.UU. — Básico a Avanzado</title>
+<meta name="description" content="Curso completo y profesional de la bolsa de valores de EE.UU.: velas japonesas, acciones, ETFs, commodities, análisis técnico y fundamental, gestión de riesgo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="tape" aria-hidden="true">
+  <div class="tape-track" id="tapeTrack"></div>
+</div>
+
+<div class="layout">
+
+  <aside class="side" id="side">
+    <div class="side-head">
+      <span class="mark">$</span>
+      <div>
+        <p class="side-title">Curso de Bolsa</p>
+        <p class="side-sub">Estados Unidos</p>
+      </div>
+    </div>
+    <nav class="side-nav" id="sideNav">
+      <a href="#intro" class="lvl-tag" data-tag="básico">1. Introducción al mercado</a>
+      <a href="#estructura" class="lvl-tag" data-tag="básico">2. Estructura y participantes</a>
+      <a href="#activos" class="lvl-tag" data-tag="básico">3. Tipos de activos</a>
+      <a href="#velas" class="lvl-tag" data-tag="básico">4. Lectura de velas</a>
+      <a href="#patrones-velas" class="lvl-tag" data-tag="intermedio">5. Patrones de velas</a>
+      <a href="#indicadores" class="lvl-tag" data-tag="intermedio">6. Indicadores técnicos</a>
+      <a href="#chart-patterns" class="lvl-tag" data-tag="intermedio">7. Patrones de gráfico</a>
+      <a href="#fundamental" class="lvl-tag" data-tag="intermedio">8. Análisis fundamental</a>
+      <a href="#commodities" class="lvl-tag" data-tag="intermedio">9. Commodities</a>
+      <a href="#ordenes" class="lvl-tag" data-tag="básico">10. Órdenes de ejecución</a>
+      <a href="#riesgo" class="lvl-tag" data-tag="avanzado">11. Gestión de riesgo</a>
+      <a href="#psicologia" class="lvl-tag" data-tag="avanzado">12. Psicología del trading</a>
+      <a href="#estrategias" class="lvl-tag" data-tag="avanzado">13. Estrategias por nivel</a>
+      <a href="#practica" class="lvl-tag" data-tag="práctica">Practica: lee la vela</a>
+      <a href="#glosario" class="lvl-tag" data-tag="referencia">Glosario</a>
+    </nav>
+  </aside>
+
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir menú del curso" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+
+  <main class="main">
+
+    <header class="hero">
+      <p class="hero-eyebrow">Curso completo · nivel básico a avanzado</p>
+      <h1 class="hero-title">Aprende a leer<br>el mercado de EE.UU.</h1>
+      <p class="hero-sub">Acciones, ETFs, bonos, opciones, futuros y commodities. Velas japonesas, indicadores, análisis fundamental y la gestión de riesgo que separa a quien sobrevive en el mercado de quien no.</p>
+      <div class="hero-candles" id="heroCandles" aria-hidden="true"></div>
+    </header>
+
+    <section id="intro" class="section">
+      <p class="eyebrow">01 — Fundamentos</p>
+      <h2>Introducción al mercado de valores de EE.UU.</h2>
+      <p>La bolsa es un mercado organizado donde se compran y venden partes de empresas (acciones), fondos, materias primas y derivados. En Estados Unidos existen principalmente dos grandes bolsas.</p>
+      <div class="two-col">
+        <div class="card">
+          <p class="card-label">NYSE</p>
+          <p>New York Stock Exchange. La más antigua y grande por capitalización. Opera con un sistema híbrido: electrónico más especialistas humanos.</p>
+        </div>
+        <div class="card">
+          <p class="card-label">NASDAQ</p>
+          <p>100% electrónica. Concentra la mayoría de las grandes tecnológicas: Apple, Microsoft, Nvidia, Amazon.</p>
+        </div>
+      </div>
+
+      <h3>Horario de mercado (hora del Este, ET)</h3>
+      <table class="table">
+        <tr><td>Pre-market</td><td>4:00 a.m. – 9:30 a.m.</td></tr>
+        <tr><td>Sesión regular</td><td>9:30 a.m. – 4:00 p.m.</td></tr>
+        <tr><td>After-hours</td><td>4:00 p.m. – 8:00 p.m.</td></tr>
+      </table>
+
+      <h3>Índices principales</h3>
+      <ul>
+        <li><strong>Dow Jones (DJIA)</strong> — 30 empresas grandes e históricas.</li>
+        <li><strong>S&amp;P 500</strong> — las 500 empresas más grandes de EE.UU.; la referencia más usada del mercado.</li>
+        <li><strong>Nasdaq Composite / Nasdaq 100</strong> — enfoque tecnológico.</li>
+        <li><strong>Russell 2000</strong> — empresas pequeñas (small-caps).</li>
+      </ul>
+
+      <h3>Reguladores</h3>
+      <ul>
+        <li><strong>SEC</strong> — regula valores y protege al inversionista.</li>
+        <li><strong>FINRA</strong> — regula brokers y firmas.</li>
+        <li><strong>CFTC</strong> — regula futuros y commodities.</li>
+      </ul>
+    </section>
+
+    <section id="estructura" class="section">
+      <p class="eyebrow">02 — Fundamentos</p>
+      <h2>Estructura y participantes</h2>
+      <p>Cuatro tipos de actores mueven el mercado: inversionistas minoristas como tú, inversionistas institucionales (fondos, bancos, hedge funds) que mueven el mayor volumen, market makers que proveen liquidez constante, y brokers que ejecutan tus órdenes.</p>
+      <table class="table">
+        <tr><th>Concepto</th><th>Explicación</th></tr>
+        <tr><td>Bid</td><td>Precio máximo que un comprador está dispuesto a pagar</td></tr>
+        <tr><td>Ask</td><td>Precio mínimo que un vendedor acepta</td></tr>
+        <tr><td>Spread</td><td>Diferencia entre bid y ask</td></tr>
+        <tr><td>Volumen</td><td>Cantidad de acciones negociadas en un periodo</td></tr>
+        <tr><td>Liquidez</td><td>Facilidad para comprar o vender sin mover mucho el precio</td></tr>
+        <tr><td>Capitalización</td><td>Precio de la acción × acciones en circulación</td></tr>
+        <tr><td>Float</td><td>Acciones disponibles para negociar públicamente</td></tr>
+      </table>
+    </section>
+
+    <section id="activos" class="section">
+      <p class="eyebrow">03 — Fundamentos</p>
+      <h2>Tipos de activos</h2>
+
+      <h3>Acciones</h3>
+      <p>Representan una parte de propiedad de una empresa.</p>
+      <ul>
+        <li><strong>Growth stocks</strong> — crecimiento rápido, normalmente sin dividendo.</li>
+        <li><strong>Value stocks</strong> — infravaloradas frente a sus fundamentales.</li>
+        <li><strong>Dividend stocks</strong> — reparten ganancias periódicamente.</li>
+        <li><strong>Blue chips</strong> — grandes, estables, consolidadas.</li>
+        <li><strong>Penny stocks</strong> — precio menor a $5, alto riesgo y volatilidad.</li>
+      </ul>
+
+      <h3>ETFs</h3>
+      <p>Fondos que agrupan varios activos y cotizan como una acción. <strong>SPY/VOO</strong> replican el S&amp;P 500, <strong>QQQ</strong> el Nasdaq 100, <strong>DIA</strong> el Dow Jones. Diversificación instantánea en una sola compra.</p>
+
+      <h3>Bonos</h3>
+      <p>Deuda emitida por gobiernos o empresas, con interés fijo (cupón). El Tesoro de EE.UU. es la referencia global de "activo libre de riesgo".</p>
+
+      <h3>Opciones</h3>
+      <p>Dan el derecho —no la obligación— de comprar (<em>call</em>) o vender (<em>put</em>) un activo a un precio (<em>strike</em>) antes de una fecha de expiración.</p>
+
+      <h3>Futuros</h3>
+      <p>Contratos que obligan a comprar o vender a futuro a un precio pactado. Muy usados en índices y commodities (ES, CL, GC).</p>
+
+      <h3>Commodities</h3>
+      <div class="two-col three">
+        <div class="card"><p class="card-label">Energéticas</p><p>Petróleo (WTI, Brent), gas natural.</p></div>
+        <div class="card"><p class="card-label">Metales</p><p>Oro, plata, cobre, platino.</p></div>
+        <div class="card"><p class="card-label">Agrícolas</p><p>Trigo, maíz, soya, café, algodón.</p></div>
+      </div>
+    </section>
+
+    <section id="velas" class="section">
+      <p class="eyebrow">04 — Análisis técnico</p>
+      <h2>Cómo leer velas japonesas</h2>
+      <p>Cada vela representa el comportamiento del precio en un periodo de tiempo: 1 minuto, 1 hora, 1 día, 1 semana.</p>
+
+      <div class="anatomy">
+        <svg viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Diagrama de anatomía de una vela japonesa alcista">
+          <line x1="110" y1="20" x2="110" y2="60" stroke="#3FA796" stroke-width="3"/>
+          <rect x="80" y="60" width="60" height="100" fill="#3FA796" rx="2"/>
+          <line x1="110" y1="160" x2="110" y2="200" stroke="#3FA796" stroke-width="3"/>
+          <line x1="145" y1="40" x2="165" y2="40" stroke="#9CA3AF" stroke-width="1"/>
+          <line x1="145" y1="40" x2="150" y2="60" stroke="#9CA3AF" stroke-width="1"/>
+          <text x="168" y="44" class="svgtext">Mecha superior</text>
+          <line x1="145" y1="110" x2="165" y2="110" stroke="#9CA3AF" stroke-width="1"/>
+          <text x="168" y="114" class="svgtext">Cuerpo</text>
+          <line x1="145" y1="180" x2="165" y2="180" stroke="#9CA3AF" stroke-width="1"/>
+          <line x1="145" y1="180" x2="150" y2="160" stroke="#9CA3AF" stroke-width="1"/>
+          <text x="168" y="184" class="svgtext">Mecha inferior</text>
+        </svg>
+        <div>
+          <ul>
+            <li><strong>Cuerpo</strong> — rango entre apertura y cierre.</li>
+            <li><strong>Mecha superior</strong> — máximo alcanzado por encima del cuerpo.</li>
+            <li><strong>Mecha inferior</strong> — mínimo alcanzado por debajo del cuerpo.</li>
+            <li><strong>Verde/blanca</strong> — cierre mayor que apertura (alcista).</li>
+            <li><strong>Roja/negra</strong> — cierre menor que apertura (bajista).</li>
+          </ul>
+          <p>Cuerpo grande = fuerte convicción direccional. Cuerpo pequeño = indecisión. Mecha larga superior = rechazo de precios altos. Mecha larga inferior = rechazo de precios bajos, defendido por compradores.</p>
+        </div>
+      </div>
+
+      <h3>Temporalidades comunes</h3>
+      <ul>
+        <li><strong>Day trading</strong> — 1, 5 y 15 minutos.</li>
+        <li><strong>Swing trading</strong> — 1 hora, 4 horas, diario.</li>
+        <li><strong>Largo plazo</strong> — semanal, mensual.</li>
+      </ul>
+    </section>
+
+    <section id="patrones-velas" class="section">
+      <p class="eyebrow">05 — Análisis técnico</p>
+      <h2>Patrones de velas más importantes</h2>
+
+      <h3>Reversión alcista</h3>
+      <ul>
+        <li><strong>Martillo</strong> — cuerpo pequeño arriba, mecha inferior larga. Rechazo de precios bajos.</li>
+        <li><strong>Envolvente alcista</strong> — una vela verde envuelve por completo el cuerpo rojo anterior.</li>
+        <li><strong>Estrella de la mañana</strong> — tres velas: bajista grande, indecisión, alcista grande.</li>
+        <li><strong>Piercing line</strong> — vela alcista que cierra sobre la mitad del cuerpo bajista previo.</li>
+      </ul>
+
+      <h3>Reversión bajista</h3>
+      <ul>
+        <li><strong>Hombre colgado</strong> — igual al martillo, pero en tendencia alcista.</li>
+        <li><strong>Envolvente bajista</strong> — vela roja que envuelve a la verde anterior.</li>
+        <li><strong>Estrella vespertina</strong> — opuesto a la estrella de la mañana.</li>
+        <li><strong>Estrella fugaz</strong> — cuerpo pequeño abajo, mecha superior larga.</li>
+      </ul>
+
+      <h3>Indecisión</h3>
+      <ul>
+        <li><strong>Doji</strong> — apertura y cierre casi iguales; equilibrio entre compradores y vendedores.</li>
+        <li><strong>Spinning top</strong> — cuerpo pequeño con mechas en ambos lados.</li>
+      </ul>
+
+      <p class="callout">Regla de oro: ningún patrón de velas se usa aislado. Confírmalo siempre con volumen, soporte/resistencia o un indicador adicional.</p>
+    </section>
+
+    <section id="indicadores" class="section">
+      <p class="eyebrow">06 — Análisis técnico</p>
+      <h2>Indicadores y herramientas</h2>
+
+      <h3>Soporte y resistencia</h3>
+      <p>Soporte: nivel donde la demanda históricamente detiene una caída. Resistencia: nivel donde la oferta detiene una subida. Una resistencia rota con volumen suele convertirse en soporte.</p>
+
+      <h3>Medias móviles</h3>
+      <p><strong>SMA</strong> promedia N periodos por igual. <strong>EMA</strong> da más peso a los precios recientes. Las más usadas: EMA 9, 20, 50 y 200.</p>
+      <ul>
+        <li><strong>Cruce dorado</strong> — la media de 50 cruza por arriba de la de 200: señal alcista de largo plazo.</li>
+        <li><strong>Cruce de la muerte</strong> — la de 50 cruza por debajo de la de 200: señal bajista.</li>
+      </ul>
+
+      <h3>RSI</h3>
+      <p>Mide velocidad y magnitud del movimiento, en escala 0–100. Por encima de 70, posible sobrecompra; por debajo de 30, posible sobreventa. Útil para detectar divergencias.</p>
+
+      <h3>MACD</h3>
+      <p>Relación entre dos EMAs (12 y 26) con una línea de señal (EMA 9). El cruce del MACD sobre la señal indica momentum alcista; el histograma muestra su fuerza.</p>
+
+      <h3>Bandas de Bollinger</h3>
+      <p>Bandas que se expanden y contraen según la volatilidad. Cuando se comprimen ("squeeze"), anticipan un movimiento fuerte.</p>
+
+      <h3>Volumen y VWAP</h3>
+      <p>El volumen confirma la validez de un movimiento. El VWAP muestra el precio promedio ponderado por volumen del día, muy usado como referencia intradía.</p>
+    </section>
+
+    <section id="chart-patterns" class="section">
+      <p class="eyebrow">07 — Análisis técnico</p>
+      <h2>Patrones de gráfico</h2>
+      <h3>De continuación</h3>
+      <ul>
+        <li><strong>Banderas y banderines</strong> — consolidación breve tras un movimiento fuerte.</li>
+        <li><strong>Triángulos</strong> — compresión antes de un rompimiento.</li>
+        <li><strong>Rectángulos</strong> — precio lateral entre soporte y resistencia paralelos.</li>
+      </ul>
+      <h3>De reversión</h3>
+      <ul>
+        <li><strong>Cabeza y hombros</strong> — tres picos, el central más alto; anuncia giro bajista (invertido: giro alcista).</li>
+        <li><strong>Doble techo / doble suelo</strong> — dos máximos o mínimos similares; agotamiento de tendencia.</li>
+        <li><strong>Cuñas</strong> — la compresión anticipa ruptura contraria a la pendiente.</li>
+      </ul>
+    </section>
+
+    <section id="fundamental" class="section">
+      <p class="eyebrow">08 — Análisis fundamental</p>
+      <h2>Analiza el valor real de una empresa</h2>
+      <p>Mientras el análisis técnico estudia el precio, el fundamental estudia el negocio detrás de él.</p>
+      <table class="table">
+        <tr><th>Métrica</th><th>Qué mide</th></tr>
+        <tr><td>EPS</td><td>Ganancia neta por acción</td></tr>
+        <tr><td>P/E ratio</td><td>Cuánto pagas por cada dólar de ganancia</td></tr>
+        <tr><td>P/B ratio</td><td>Relación entre precio y activos netos</td></tr>
+        <tr><td>ROE</td><td>Rentabilidad sobre el capital de los accionistas</td></tr>
+        <tr><td>Deuda/Capital</td><td>Nivel de apalancamiento financiero</td></tr>
+        <tr><td>Free Cash Flow</td><td>Efectivo real generado tras gastos operativos y de capital</td></tr>
+        <tr><td>Dividend Yield</td><td>Rentabilidad anual por dividendos sobre el precio</td></tr>
+      </table>
+      <h3>Reportes a seguir</h3>
+      <ul>
+        <li><strong>Earnings reports</strong> trimestrales — ingresos, ganancias y guidance.</li>
+        <li><strong>10-K / 10-Q</strong> — reportes obligatorios ante la SEC.</li>
+        <li><strong>Datos macro</strong> — tasas de la Fed, inflación (CPI), empleo, PIB.</li>
+      </ul>
+    </section>
+
+    <section id="commodities" class="section">
+      <p class="eyebrow">09 — Mercados</p>
+      <h2>Commodities: cómo se operan</h2>
+      <ul>
+        <li><strong>Futuros</strong> — contratos estandarizados en CME/NYMEX, requieren cuenta de márgenes.</li>
+        <li><strong>ETFs de commodities</strong> — GLD (oro), SLV (plata), USO (petróleo), DBA (agrícolas).</li>
+        <li><strong>Acciones relacionadas</strong> — mineras, petroleras, agrícolas: exposición indirecta.</li>
+      </ul>
+      <h3>Qué mueve cada commodity</h3>
+      <ul>
+        <li><strong>Petróleo</strong> — oferta/demanda global, OPEP+, inventarios semanales, geopolítica.</li>
+        <li><strong>Oro</strong> — refugio de valor; sube con incertidumbre e inflación; inverso al dólar (DXY).</li>
+        <li><strong>Agrícolas</strong> — clima, cosechas, exportaciones y aranceles.</li>
+      </ul>
+    </section>
+
+    <section id="ordenes" class="section">
+      <p class="eyebrow">10 — Ejecución</p>
+      <h2>Órdenes de compra y venta</h2>
+      <table class="table">
+        <tr><th>Orden</th><th>Qué hace</th></tr>
+        <tr><td>Market</td><td>Compra o vende de inmediato al mejor precio disponible</td></tr>
+        <tr><td>Limit</td><td>Compra o vende solo a un precio específico o mejor</td></tr>
+        <tr><td>Stop-loss</td><td>Se activa como market order al tocar un nivel, para limitar pérdidas</td></tr>
+        <tr><td>Stop-limit</td><td>Igual que stop, pero se convierte en limit al activarse</td></tr>
+        <tr><td>Trailing stop</td><td>Stop dinámico que sigue al precio a una distancia fija</td></tr>
+      </table>
+      <p><strong>Short selling</strong>: vender acciones prestadas apostando a la baja. <strong>Margin</strong>: operar con dinero prestado, amplifica ganancias y pérdidas. <strong>Settlement T+1</strong>: las operaciones se liquidan un día hábil después.</p>
+    </section>
+
+    <section id="riesgo" class="section">
+      <p class="eyebrow">11 — Lo más importante</p>
+      <h2>Gestión de riesgo y money management</h2>
+      <p>La mayoría de traders no fracasa por falta de análisis técnico, sino por mala gestión de riesgo.</p>
+      <ol class="rules">
+        <li>Nunca arriesgues más del 1–2% de tu capital en una sola operación.</li>
+        <li>Define tu stop-loss antes de entrar, nunca después.</li>
+        <li>Busca una relación riesgo/beneficio mínima de 1:2.</li>
+        <li>Diversifica: no concentres todo en un solo activo o sector.</li>
+        <li>Calcula el tamaño de posición según tu stop, no al revés.</li>
+        <li>No promedies pérdidas sin un plan claro.</li>
+        <li>Ten un plan de trading escrito: entrada, salida, tamaño y gestión emocional.</li>
+      </ol>
+      <p class="formula">Tamaño de posición = (Capital × % de riesgo) / (Precio de entrada − Precio de stop)</p>
+    </section>
+
+    <section id="psicologia" class="section">
+      <p class="eyebrow">12 — Mentalidad</p>
+      <h2>Psicología del trading</h2>
+      <ul>
+        <li><strong>Miedo y codicia</strong> — el miedo te saca demasiado pronto; la codicia te hace ignorar la salida.</li>
+        <li><strong>FOMO</strong> — entrar tarde a un movimiento por no "quedarte fuera" suele terminar mal.</li>
+        <li><strong>Revenge trading</strong> — recuperar una pérdida de inmediato con operaciones impulsivas.</li>
+        <li><strong>Overtrading</strong> — operar en exceso sin señales claras.</li>
+        <li><strong>Diario de trading</strong> — registra cada operación y tus emociones; es la herramienta de mejora más poderosa.</li>
+      </ul>
+    </section>
+
+    <section id="estrategias" class="section">
+      <p class="eyebrow">13 — Aplicación</p>
+      <h2>Estrategias por nivel</h2>
+      <div class="levels">
+        <div class="level-card">
+          <p class="level-tag basico">Básico</p>
+          <ul>
+            <li>Identifica tendencia con medias móviles.</li>
+            <li>Practica en cuenta demo antes de arriesgar capital real.</li>
+            <li>Empieza con ETFs diversificados (SPY, QQQ).</li>
+            <li>Compra en pullback a la EMA 20 dentro de tendencia alcista, stop bajo el último mínimo.</li>
+          </ul>
+        </div>
+        <div class="level-card">
+          <p class="level-tag intermedio">Intermedio</p>
+          <ul>
+            <li>Combina velas, soporte/resistencia y RSI para confirmar entradas.</li>
+            <li>Practica swing trading con patrones de gráfico.</li>
+            <li>Introduce análisis fundamental básico (EPS, P/E, guidance).</li>
+            <li>Lleva journaling estructurado y mide tu ratio riesgo/beneficio real.</li>
+          </ul>
+        </div>
+        <div class="level-card">
+          <p class="level-tag avanzado">Avanzado</p>
+          <ul>
+            <li>Análisis multi-timeframe: dirección en diario, entrada en 1 hora.</li>
+            <li>Opciones para cobertura (protective puts) e ingresos (covered calls, spreads).</li>
+            <li>Análisis intermercado: dólar, tasas, bonos y sectores.</li>
+            <li>Backtesting sistemático antes de arriesgar capital real.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="practica" class="section practice">
+      <p class="eyebrow">Práctica</p>
+      <h2>Identifica el patrón de la vela</h2>
+      <p>Pon a prueba lo aprendido en la sección 5. Se muestra una vela o par de velas: elige el patrón correcto.</p>
+
+      <div class="quiz-card">
+        <div class="quiz-top">
+          <span class="quiz-label">Identifica el patrón</span>
+          <span id="score" class="quiz-score">Aciertos: 0/0</span>
+        </div>
+        <div class="quiz-canvas">
+          <svg id="candleSvg" viewBox="0 0 260 200" width="260" height="200" role="img" aria-label="Vela o velas japonesas a identificar"></svg>
+        </div>
+        <div id="options" class="quiz-options"></div>
+        <p id="feedback" class="quiz-feedback"></p>
+        <button id="nextBtn" class="btn">Siguiente vela →</button>
+      </div>
+    </section>
+
+    <section id="glosario" class="section">
+      <p class="eyebrow">Referencia</p>
+      <h2>Glosario rápido</h2>
+      <dl class="glossary">
+        <dt>Bull market</dt><dd>Mercado alcista, en tendencia de subida sostenida.</dd>
+        <dt>Bear market</dt><dd>Mercado bajista, típicamente una caída del 20%+ desde máximos.</dd>
+        <dt>VIX</dt><dd>Índice que mide el miedo o incertidumbre del mercado.</dd>
+        <dt>Blue chip</dt><dd>Empresa grande, estable y de bajo riesgo relativo.</dd>
+        <dt>Dividendo</dt><dd>Pago periódico a accionistas de parte de las ganancias.</dd>
+        <dt>Split</dt><dd>La empresa divide cada acción en varias, bajando el precio unitario sin cambiar el valor total.</dd>
+        <dt>Buyback</dt><dd>La empresa recompra sus propias acciones, reduciendo el número en circulación.</dd>
+        <dt>Sector rotation</dt><dd>Movimiento de capital entre sectores según el ciclo económico.</dd>
+      </dl>
+      <p class="footnote">Este curso da las bases técnicas, fundamentales y de gestión de riesgo para operar en la bolsa de EE.UU. de forma informada. Ningún curso sustituye la práctica: usa cuentas demo, sé disciplinado con el riesgo, y avanza de nivel solo cuando domines el anterior con consistencia real.</p>
+    </section>
+
+    <footer class="site-footer">
+      <p>Curso de bolsa de valores de EE.UU. — material educativo, no constituye asesoría financiera.</p>
+    </footer>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
